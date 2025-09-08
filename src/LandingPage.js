@@ -7,6 +7,12 @@ const LandingPage = () => {
     const handleClick = () => {
         navigate("/TextShare");
     };
+    const closeNavbar = () => {
+        const navbar = document.getElementById("navbarNav");
+        if (navbar && navbar.classList.contains("show")) {
+            navbar.classList.remove("show"); // just hide it
+        }
+    };
 
     // Smooth scroll to section with offset to account for fixed navbar
     const handleNavClick = (e, id) => {
@@ -22,42 +28,69 @@ const LandingPage = () => {
     return (
         <div className="landing-page">
             {/* Transparent Navbar */}
-            <nav className="navbar navbar-expand-lg navbar-light bg-transparent fixed-top px-3">
+            <nav className="navbar navbar-expand-lg navbar-light fixed-top px-3">
                 <div className="container-fluid">
+                    {/* Brand */}
                     <a className="navbar-brand fw-bold text-gradient" href="/">
                         TEXTBIN
                     </a>
+                    {/* Hamburger toggler */}
+                    <button
+                        className="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav"
+                        aria-controls="navbarNav"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation"
+                    >
+                        <span className="navbar-toggler-icon"></span>
+                    </button>
 
-                    {/* Minimal navlinks on the right */}
-                    <div className="ms-auto d-flex align-items-center">
-                        <a
-                            href="#features"
-                            className="nav-link mx-2"
-                            onClick={(e) => handleNavClick(e, "features")}
-                        >
-                            Features
-                        </a>
-                        <a
-                            href="#how"
-                            className="nav-link mx-2"
-                            onClick={(e) => handleNavClick(e, "how")}
-                        >
-                            How It Works
-                        </a>
-                        <a
-                            href="#feedback"
-                            className="nav-link mx-2"
-                            onClick={(e) => handleNavClick(e, "feedback")}
-                        >
-                            Feedback
-                        </a>
+                    {/* Collapsible navlinks */}
+                    <div className="collapse navbar-collapse ms-auto" id="navbarNav">
+                        <div className="navbar-nav ms-auto d-flex align-items-center">
+                            <a
+                                href="#features"
+                                className="nav-link mx-2"
+                                onClick={(e) => {
+                                    handleNavClick(e, "features");
+                                    closeNavbar();
+                                }}
+                            >
+                                Features
+                            </a>
+                            <a
+                                href="#how"
+                                className="nav-link mx-2"
+                                onClick={(e) => {
+                                    handleNavClick(e, "how");
+                                    closeNavbar();
+                                }}
+                            >
+                                How It Works
+                            </a>
+                            <a
+                                href="#feedback"
+                                className="nav-link mx-2"
+                                onClick={(e) => {
+                                    handleNavClick(e, "feedback");
+                                    closeNavbar();
+                                }}
+                            >
+                                Feedback
+                            </a>
 
-                        <button
-                            onClick={handleClick}
-                            className="btn btn-sm btn-primary rounded-pill fw-bold ms-3"
-                        >
-                            Get Started
-                        </button>
+                            <button
+                                onClick={() => {
+                                    handleClick();
+                                    closeNavbar();
+                                }}
+                                className="btn btn-sm btn-primary rounded-pill fw-bold ms-lg-3 mt-2 mt-lg-0"
+                            >
+                                Get Started
+                            </button>
+                        </div>
                     </div>
                 </div>
             </nav>

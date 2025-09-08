@@ -149,7 +149,7 @@ const TextShare = () => {
               <span>{text.length} characters</span>
               <span>{text.split('\n').length} lines</span>
             </div>
-            <div className="actions">
+            <div className="actions mb-4">
               <button
                 className="generate"
                 onClick={handleGenerateCode}
