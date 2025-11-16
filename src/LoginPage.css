@@ -1,0 +1,431 @@
+.login-container {
+  height: 100vh;
+  background-color: #1e1e1e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-box {
+  max-width: 900px;
+  width: 100%;
+  background-color: #f5f5f5;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+}
+.login-left {
+  flex: 1;
+  background-color: #f3f3f3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.shape-container {
+  position: relative;
+  width: 250px;
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+/* Common shape styles */
+.shape {
+  position: absolute;
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+.shape:hover {
+  transform: scale(1.05);
+}
+
+/* Orange — front semicircle */
+.orange {
+  background: #ff6f3c;
+  width: 140px;
+  height: 80px;
+  border-radius: 80px 80px 0 0;
+  bottom: 0;
+  left: 15px;
+  z-index: 4;
+}
+
+/* Yellow — right side, medium height */
+.yellow {
+  background: #f3c623;
+  width: 50px;
+  height: 90px;
+  border-top-left-radius: 40px;
+  border-top-right-radius: 40px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  bottom: 0;
+  right: 40px;
+  z-index: 3;
+}
+
+
+/* Black — behind orange, middle-left */
+.black {
+  background: #1a1a1a;
+  width: 45px;
+  height: 130px;
+  border-radius: 2px;
+  bottom: 0;
+  left: 130px;
+  z-index: 2;
+}
+
+/* Purple — tallest, in the back */
+.purple {
+  background: #7b2ff7;
+  width: 70px;
+  height: 180px;
+  border-radius: 2px;
+  bottom: 0;
+  left: 75px;
+  z-index: 1;
+}
+
+/* Eye Base */
+.eyes {
+  position: absolute;
+  display: flex;
+  gap: 8px;
+}
+
+.eyes span {
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+/* Eye positioning */
+.orange .eyes {
+  top: 25px;
+  left: 45px;
+  gap: 20px;
+}
+
+.yellow .eyes.small {
+  top: 10px;
+  left: 28px;
+}
+.yellow .eyes.small span {
+  width: 6px;
+  height: 6px;
+  background: #1a1a1a;
+}
+
+/* General eyes container */
+.eyes {
+  position: absolute;
+  display: flex;
+  gap: 6px;
+}
+
+/* Each eye */
+.eyes span {
+  width: 10px;
+  height: 10px;
+  background: white;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Black pupils inside the eyes */
+.eyes span::before {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: black;
+  border-radius: 50%;
+  top: 4px;
+  left: 5px;
+  transition: all 0.3s ease;
+}
+
+/* Eyes move slightly when hovered */
+.shape:hover .eyes span::before {
+  transform: translate(2px, 1px);
+}
+
+/* Position for black shape's eyes */
+.black .eyes {
+  top: 20px;
+  left: 10px;
+}
+
+
+/* Purple eyes */
+.purple .eyes.tiny {
+  top: 20px;
+  left: 20px;
+  gap: 16px;
+}
+.purple .eyes.tiny span {
+  width: 8px;
+  height: 12px;
+}
+
+/* Mouths */
+.mouth {
+  position: absolute;
+  background: #1a1a1a;
+}
+
+/* Orange smile */
+.orange .mouth.smile {
+  width: 20px;
+  height: 8px;
+  border-radius: 0 0 15px 15px;
+  bottom: 25px;
+  left: 55px;
+}
+
+/* Yellow straight mouth (nose look) */
+.yellow .mouth.line {
+  width: 32px;
+  height: 2px;
+  background: #1a1a1a;
+  top: 25px;
+  left: 34px;
+}
+
+/* Black small smile */
+.black .mouth.small-smile {
+  width: 18px;
+  height: 6px;
+  border-radius: 0 0 18px 18px;
+  background: #fff;
+  top: 60px;
+  left: 14px;
+}
+
+/* Purple dot mouth */
+.purple .mouth.dot {
+  width: 5px;
+  height: 5px;
+  background: #1a1a1a;
+  border-radius: 30%;
+  top: 40px;
+  left: 30px;
+}
+
+
+/* RIGHT PANEL */
+.login-right {
+  flex: 1;
+  background: #ffffff;
+}
+
+/* EYE TOGGLE */
+.toggle-eye {
+  position: absolute;
+  right: 15px;
+  top: 38px;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+a {
+  color: #000;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+/* =============================
+   SHAPE REACTIONS TO INPUT FOCUS
+   ============================= */
+
+/* Default state */
+.shape-container {
+  transition: all 0.6s ease;
+}
+.shape-container .black,
+.shape-container .purple {
+  transition: transform 0.6s ease, top 0.6s ease;
+}
+
+/* 👀 EMAIL FOCUS — alert & curious */
+.focus-email .black {
+  transform: translateY(-10px) rotate(-6deg);
+}
+.focus-email .purple {
+  transform: translateY(-18px) rotate(5deg);
+}
+.focus-email .black .eyes span::before,
+.focus-email .purple .eyes span::before {
+  transform: translate(3px, -1px);
+}
+
+/* 😟 PASSWORD FOCUS — looking down / sad */
+.focus-password .black {
+  transform: translateY(3px) rotate(3deg);
+}
+.focus-password .purple {
+  transform: translateY(6px) rotate(-3deg);
+}
+.focus-password .black .eyes span::before,
+.focus-password .purple .eyes span::before {
+  transform: translate(1px, 3px);
+}
+
+/* Keep bottom shapes fixed */
+.orange,
+.yellow {
+  transform: none !important;
+}
+/* ==========================
+   SMOOTH ROTATE + GROW ENTRY
+   ========================== */
+
+/* Common hidden state */
+.shape {
+  opacity: 0;
+  transform-origin: center;
+}
+
+/* Black — drops from top, small → full */
+@keyframes blackDrop {
+  0% {
+    transform: translateY(-250px) scale(0.4) rotate(-25deg);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(30px) scale(1.05) rotate(8deg);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(-8px) scale(0.98) rotate(-4deg);
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Purple — rotates in from right */
+@keyframes purpleIn {
+  0% {
+    transform: translateX(250px) scale(0.3) rotate(180deg);
+    opacity: 0;
+  }
+  60% {
+    transform: translateX(-15px) scale(1.05) rotate(-10deg);
+    opacity: 1;
+  }
+  80% {
+    transform: translateX(8px) rotate(5deg);
+  }
+  100% {
+    transform: translateX(0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Yellow — rotates in from left */
+@keyframes yellowIn {
+  0% {
+    transform: translateX(-250px) scale(0.3) rotate(-180deg);
+    opacity: 0;
+  }
+  60% {
+    transform: translateX(20px) scale(1.05) rotate(10deg);
+    opacity: 1;
+  }
+  80% {
+    transform: translateX(-8px) rotate(-5deg);
+  }
+  100% {
+    transform: translateX(0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Orange — from left, small → expands upward smoothly */
+@keyframes orangeIn {
+  0% {
+    transform: translateX(-300px) scale(0.3) rotate(-120deg);
+    border-radius: 0;
+    opacity: 0;
+  }
+  50% {
+    transform: translateX(20px) scale(1.1) rotate(10deg);
+    border-radius: 40px 40px 0 0;
+    opacity: 1;
+  }
+  70% {
+    transform: translateX(-8px) scale(0.95) rotate(-5deg);
+  }
+  100% {
+    transform: translateX(0) scale(1) rotate(0deg);
+    border-radius: 80px 80px 0 0;
+    opacity: 1;
+  }
+}
+
+/* ==========================
+   Apply to Each Shape
+   ========================== */
+.black {
+  animation: blackDrop 1.8s cubic-bezier(0.25, 1, 0.3, 1) forwards;
+  animation-delay: 0.2s;
+}
+
+.purple {
+  animation: purpleIn 2s cubic-bezier(0.25, 1, 0.3, 1) forwards;
+  animation-delay: 0.4s;
+}
+
+.yellow {
+  animation: yellowIn 2s cubic-bezier(0.25, 1, 0.3, 1) forwards;
+  animation-delay: 0.25s;
+}
+
+.orange {
+  animation: orangeIn 2s cubic-bezier(0.25, 1, 0.3, 1) forwards;
+  animation-delay: 0.1s;
+}
+/* Orange — small rectangle → rotate → enlarge to final curved shape */
+@keyframes orangeSpinGrow {
+  0% {
+    transform: translateX(-300px) rotate(-180deg) scale(0.3, 0.2);
+    border-radius: 4px;
+    opacity: 0;
+  }
+  40% {
+    transform: translateX(-100px) rotate(-90deg) scale(0.4, 0.3);
+    border-radius: 6px;
+    opacity: 0.5;
+  }
+  60% {
+    transform: translateX(0) rotate(0deg) scale(0.7, 0.4);
+    border-radius: 12px;
+    opacity: 1;
+  }
+  80% {
+    transform: translateX(5px) rotate(5deg) scale(0.9, 0.8);
+    border-radius: 30px 30px 0 0;
+  }
+  100% {
+    transform: translateX(0) rotate(0deg) scale(1);
+    border-radius: 80px 80px 0 0;
+    opacity: 1;
+  }
+}
+
+/* Apply it to the orange one */
+.orange {
+  animation: orangeSpinGrow 2.3s cubic-bezier(0.25, 1, 0.3, 1) forwards;
+  animation-delay: 0.15s;
+  opacity: 0;
+  transform-origin: center;
+}

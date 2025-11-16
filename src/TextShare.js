@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './TextShare.css';
+import TextbinDS from './DataServices/TextBInDs';
 
 const TextShare = () => {
   const [activeTab, setActiveTab] = useState('share');
@@ -11,8 +12,9 @@ const TextShare = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  const Text_Bin_API = new TextbinDS();
 
-   useEffect(() => {
+  useEffect(() => {
     // Clear all fields when active tab changes
     setText('');
     setShareCode('');
@@ -44,24 +46,17 @@ const TextShare = () => {
     setRetrievedText('');
 
     try {
-      const response = await fetch(`${process.env.REACT_APP_SHARE_API}`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ text }),
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.error || 'Failed to generate share code.');
+      const requestData = {
+        text,
+      };
+      const response = await Text_Bin_API.TB_TEXT_INSERT(requestData);
+      const data = response.data;
+      if (data.statusCode === 200) {
+        const message = data.body;
+        setShareCode(message.code);
       }
-
-      setShareCode(data.code);
-    } catch (err) {
+    }
+    catch (err) {
       setError(err.message);
     } finally {
       setLoading(false);
@@ -79,25 +74,16 @@ const TextShare = () => {
     setError(null);
     setRetrievedText('');
     setCopied(false);
-
     try {
-      const response = await fetch(`${process.env.REACT_APP_RECEIVE_API}`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ code: code.trim() }),
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.error || 'Failed to retrieve text.');
-      }
-
-      setRetrievedText(data.text);
+        const requestData = {
+        code: code.trim(),
+      };
+      const response = await Text_Bin_API.TB_TEXT_RECEIVE(requestData);
+      const data = response.data;
+        if (data.statusCode === 200) {
+        const message = data.body;
+       setRetrievedText(message.text);
+      }    
     } catch (err) {
       setError(err.message);
     } finally {
